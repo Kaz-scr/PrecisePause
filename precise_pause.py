@@ -3,10 +3,11 @@ Precise Pause - an add-on for Revolution Macro (Bee Swarm Simulator, red hive).
 
 When Revolution walks over all 3 Precise Bee targets ("target success") you get
 the Precision buff.  Precise Pause sees that instantly, presses Revolution's
-Pause key so you stand still while the Precise shot converts your pollen, waits
-a couple of seconds, then presses Start to carry on.
+Pause button so you stand still while the Precise shot converts your pollen,
+waits a couple of seconds, then presses the same button again to carry on.
 
-Toggle it with F7.  Teach it the Precision buff icon once with F8.
+Toggle it with F7.  Nothing to teach: the Precision buff icon is built in.
+If detection ever struggles, press F10 and draw a box around the buff bar.
 """
 from __future__ import annotations
 
@@ -726,8 +727,8 @@ class Engine:
                 self._bp_noted = "error"
                 self._note(f"backpack reading error: {e}")
 
-        # Fast path: once the buff row is known, grab only a thin strip around it
-        # (a few hundred KB) so we can check ~60 times a second.
+        # Fast path, advanced detector only (the simple detector never sets a
+        # buff row): once the row is known, grab only a thin strip around it.
         w_ = self.watcher
         self._n_full = getattr(self, "_n_full", 0) + 1
         if (self.enabled and not self._snapshot_req and w_.ready and w_.row is not None
@@ -917,9 +918,8 @@ def run_gui(with_revolution: bool = False) -> None:
         if engine.icon is None:
             icon_img.configure(image="", text="?", fg=WARN, font=("Segoe UI", 20, "bold"), width=3)
             icon_txt.configure(style="Warn.TLabel", text=(
-                f"Teach it the Precision buff icon (one time): when you have the Precision buff "
-                f"buff, hover your mouse over its icon in the buff bar and press "
-                f"{s.learn_hotkey.upper()}."))
+                "The built-in Precision buff icon (default_icon.png) is missing - "
+                "please reinstall Precise Pause."))
             return
         ok, buf = cv2.imencode(".png", np.ascontiguousarray(engine.icon[:, :, ::-1]))
         ph = tk.PhotoImage(data=base64.b64encode(buf.tobytes()).decode()).zoom(2)
@@ -927,8 +927,8 @@ def run_gui(with_revolution: bool = False) -> None:
         icon_img.configure(image=ph, text="", width=0)
         src = "your own copy (F8)" if ICON_PATH.exists() else "built-in"
         icon_txt.configure(style="TLabel", text=(
-            f"Watching for this buff — {src}. If it's ever missed, hover the buff in-game "
-            f"and press {s.learn_hotkey.upper()} to use a copy from your own screen."))
+            f"Watching for this buff ({src}) - nothing to teach. If it's ever missed, press "
+            f"{s.area_hotkey.upper()} and draw a box around your buff bar."))
     show_icon()
 
     status_var, live_var = tk.StringVar(), tk.StringVar()
@@ -1040,7 +1040,7 @@ def run_gui(with_revolution: bool = False) -> None:
     row_entry("Revolution Pause key", "pause_hotkey", "must match Revolution")
     row_entry("Revolution Start key", "start_hotkey", "used to resume")
     row_entry("On/off hotkey", "toggle_hotkey")
-    row_entry("Learn-icon hotkey", "learn_hotkey", "hover Precision buff, press")
+    row_entry("Learn-icon hotkey", "learn_hotkey", "only for the advanced detector (not needed)")
     row_entry("Debug-clip hotkey", "record_hotkey", "records the buff bar for 10 s")
     row_entry("Search-area hotkey", "area_hotkey", "opens the search-area rectangle")
 

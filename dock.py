@@ -7,7 +7,7 @@ minimised and never floats over Roblox.
 
   left-click       turn Precise Pause on/off (same as F7)
   drag             move it somewhere else on Revolution (remembered)
-  right-click      menu: Settings, Learn-icon help, Quit
+  right-click      menu: on/off, Settings, Set search area, icon help, Quit
 """
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ class Dock:
         self.menu.add_command(label="Settings…", command=self.open_settings)
         if open_area:
             self.menu.add_command(label="Set search area…", command=open_area)
-        self.menu.add_command(label="How to teach the Precision buff icon", command=self._learn_help)
+        self.menu.add_command(label="Do I need to teach it the icon?", command=self._learn_help)
         self.menu.add_separator()
         self.menu.add_command(label="Quit Precise Pause", command=self.quit_app)
 
@@ -118,10 +118,12 @@ class Dock:
     def _learn_help(self):
         from tkinter import messagebox
         messagebox.showinfo(
-            "Teach the Precision buff icon",
-            "1. Get the Precision buff in Bee Swarm (walk over all 3 targets).\n"
-            "2. Hover your mouse over the Precision buff icon in the buff bar.\n"
-            f"3. Press {self.s.learn_hotkey.upper()}.\n\nYou only need to do this once.")
+            "Do I need to teach it the icon?",
+            "No. The Precision buff icon is built in.\n\n"
+            f"If the buff is ever missed, press {self.s.area_hotkey.upper()} (or right-click > "
+            "Set search area) and draw a box around your buff bar.\n\n"
+            f"{self.s.learn_hotkey.upper()} (learn icon) is only used by the older advanced "
+            "detector, which is off by default.")
 
     # ---- following Revolution -------------------------------------------- #
     def _place(self, force=False):

@@ -158,13 +158,14 @@ It creates a Desktop shortcut called **"Revolution Macro + Precise Pause"**. Use
 | Key | What it does |
 |---|---|
 | **F7** | Turn Precise Pause on / off |
-| **F8** | Hover the Precision buff and press to teach it your own copy of the icon |
+| **F8** | *Not needed.* Only for the older advanced detector (off by default): hover the Precision buff and press to use your own copy of the icon |
 | **F9** | Record a 10 s debug clip of the buff bar |
 | **F10** | Draw the search area around your buff bar |
 
 ### 💡 Tips
 
-* The buff is found on its own. If it isn't, press **F10** and draw a box around the buff bar at the top-left of the game.
+* **There's nothing to teach.** The Precision buff icon is built in, and the backpack bar is found on its own.
+* Without a search box it watches the top-left of the game where the buff bar sits. If the buff is ever missed, press **F10** and draw a box around the buff bar: it then looks **only** inside that box (and keeps it in place if the game window is resized).
 * The backpack is read from the game's **Pollen** bar (top middle). If it shows "Backpack: ?", use **Settings → Mark backpack bar…**.
 * Set the Micro-Converter % **below** the point where Revolution goes back to the hive, or it will never be used.
 * Every pause is logged with before/after pictures in the `debug` folder (the newest 300 are kept). Turn this off in Settings if you don't need it.

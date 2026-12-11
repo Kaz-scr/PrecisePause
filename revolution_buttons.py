@@ -47,7 +47,7 @@ class RevolutionButtons:
         self.game_hwnd = game_hwnd or (lambda: None)
         self.q: "queue.Queue" = queue.Queue()
         self.available = False
-        self._buttons: List[dict] = []      # [{name, ctrl, cx, cy}]
+        self._buttons: List[dict] = []      # [{name, el, cx, cy, w}]
         self._found_at = 0.0
         self._win_rect = None
         self._kind: dict = {}               # 'pause'/'start' -> remembered button

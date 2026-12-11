@@ -31,7 +31,7 @@ import cv2
 import numpy as np
 
 PRECISE_PURPLE_RGB = (0x8F, 0x4E, 0xB4)   # Precision buff background (fresh)
-MARK_BG_RGB = (0x3D, 0x71, 0x3B)          # mark buffs' green background (Natro)
+MARK_BG_RGB = (0x3D, 0x71, 0x3B)          # green buff-icon background, also accepted when F8 cuts out an icon
 
 ICON_PX = 38                  # buff square size (measured)
 ROW_MIN, ROW_MAX = 20, 170    # the buff row lies in this band from the window top
