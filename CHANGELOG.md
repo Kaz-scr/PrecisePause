@@ -4,6 +4,9 @@
 - Reads the backpack % from the Pollen bar (~30 times a second).
 - New: only pause when the backpack is at least a set % full (default 50 %).
 - New: optional Micro-Converter key, used once per fill at a set % (default 75 %).
+- New defaults, from real runs: ignore buff changes for 7 s after a pause (was 20 s), pause only
+  when the backpack is at least 30 % full (was 50 %), use a Micro-Converter at 100 % (was 75 %).
+  Existing installs keep their saved settings.
 
 ## 3.7.0
 - New: quiet period. After a pause, buff changes are ignored for 20 s (adjustable).

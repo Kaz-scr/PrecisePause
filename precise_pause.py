@@ -76,10 +76,10 @@ class Settings:
     pause_hotkey: str = "f2"            # Revolution: Settings > Macro > Hotkeys > Pause Macro
     start_hotkey: str = "f1"            # Revolution: Start Macro (also resumes)
     stand_seconds: float = 2.0          # how long to stay paused after a success
-    quiet_seconds: float = 20.0         # after a pause, ignore buff changes this long (0 = off)
-    pause_min_backpack: int = 50        # only pause if the backpack is at least this % full (0 = always)
+    quiet_seconds: float = 7.0          # after a pause, ignore buff changes this long (0 = off)
+    pause_min_backpack: int = 30        # only pause if the backpack is at least this % full (0 = always)
     micro_key: str = ""                 # hotbar key of your Micro-Converters ("" = don't use them)
-    micro_at: int = 75                  # use a Micro-Converter when the backpack reaches this %
+    micro_at: int = 100                 # use a Micro-Converter when the backpack reaches this %
     backpack_bar: Optional[list] = None       # [x, y, w, h] set by you (None = found automatically)
     backpack_bar_win: Optional[list] = None   # game window size when you set it
     trigger_on_appear: bool = True      # first success (mark appears)

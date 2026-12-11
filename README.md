@@ -73,15 +73,15 @@ What to look for in the reports:
 
 ### 🎛️ Settings used for these results
 
-These are **not** the defaults: this is what the author ran with.
+The defaults now match these, except for three personal choices: the Micro-Converter key (it depends on your hotbar), beep, and the search area (it depends on your screen).
 
 | Setting | Default | **Used for the results** |
 |---|---|---|
 | Pause for | 2 s | **2 s** |
-| Then ignore changes for | 20 s | **7 s** |
-| Only pause if backpack is | 50 % | **30 %** |
+| Then ignore changes for | 7 s | **7 s** |
+| Only pause if backpack is | 30 % | **30 %** |
 | Micro-Converter key | *(off)* | **5** |
-| Use a Micro-Converter at | 75 % | **100 %** |
+| Use a Micro-Converter at | 100 % | **100 %** |
 | Pause on | both | **both** (first success + every later success) |
 | Icon match / Refill sensitivity | 80 % / 5 % | **80 % / 5 %** |
 | Beep | on | **off** |
@@ -99,12 +99,12 @@ These are **not** the defaults: this is what the author ran with.
 flowchart LR
     A["👀 Watch the buff bar<br/>up to 144×/s"] --> B{"Precision buff<br/>appears, stacks<br/>or renews?"}
     B -- no --> A
-    B -- yes --> C{"Backpack full enough?<br/>(default 50 %)"}
+    B -- yes --> C{"Backpack full enough?<br/>(default 30 %)"}
     C -- no --> A
     C -- yes --> D["⏸️ Pause Revolution"]
     D --> E["🧍 Stand still 2 s<br/>while the shot converts"]
     E --> F["▶️ Unpause"]
-    F --> G["🔕 Ignore buff changes<br/>(default 20 s)"]
+    F --> G["🔕 Ignore buff changes<br/>(default 7 s)"]
     G --> A
 ```
 
@@ -145,10 +145,10 @@ It creates a Desktop shortcut called **"Revolution Macro + Precise Pause"**. Use
 | Setting | Default | What it does |
 |---|---|---|
 | Pause for | 2 s | How long the macro stays paused after the buff appears, stacks or renews |
-| Then ignore changes for | 20 s | After a pause, buff changes are ignored for this long (0 = off) |
-| Only pause if backpack is | 50 % | Skip the pause when the backpack is emptier than this (0 = always pause) |
+| Then ignore changes for | 7 s | After a pause, buff changes are ignored for this long (0 = off) |
+| Only pause if backpack is | 30 % | Skip the pause when the backpack is emptier than this (0 = always pause) |
 | Micro-Converter key | *(blank = off)* | Hotbar key of your Micro-Converters, e.g. `3` |
-| Use a Micro-Converter at | 75 % | Presses that key **once** when the backpack reaches this; again only after it has been emptied |
+| Use a Micro-Converter at | 100 % | Presses that key **once** when the backpack reaches this; again only after it has been emptied |
 | Pause / Start keys | F2 / F1 | Revolution's hotkeys, only used if its button can't be pressed |
 | Beep | on | A sound on every pause |
 | Search area (F10) | automatic | Draw a box around your buff bar if detection struggles |
