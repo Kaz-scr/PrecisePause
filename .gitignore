@@ -1,0 +1,9 @@
+# things created on the user's PC - never commit these
+.venv/
+python/
+__pycache__/
+*.pyc
+debug/
+*.log
+precise_pause_settings.json
+dist/
